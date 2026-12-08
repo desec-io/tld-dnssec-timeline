@@ -666,10 +666,11 @@ function renderTimeline() {
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
 
-  // White plot background: the area above the stack (e.g. when a status is
-  // hidden in linear mode) reads as a blank gap up to 100%.
+  // Plain plot background (coloured in CSS): the area above the stack (e.g.
+  // when a status is hidden in linear mode) reads as a blank gap up to 100%.
   svg.appendChild(
     svgEl("rect", {
+      class: "plot-bg",
       x: m.left,
       y: m.top,
       width: plotW,
