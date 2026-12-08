@@ -69,7 +69,6 @@ body {
   background: var(--bg);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  accent-color: #e0a800;
 }
 
 /* Soft amber glow and dot grid behind the top of the page */
@@ -156,6 +155,37 @@ footer::before { content: ""; flex-basis: 100%; border-top: 1px solid var(--bord
 footer p { margin: 0; display: flex; gap: 1.5rem; }
 footer p:first-of-type { display: block; }
 h2 { font-size: 1.25rem; letter-spacing: -0.015em; margin: 1.75rem 0 0.75rem; }
+
+/* Custom checkboxes: a white check on amber, like the legend swatches. */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  position: relative;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0 0.2rem 0 0;
+  vertical-align: -3px;
+  border: 1.5px solid var(--muted);
+  border-radius: 3px;
+  background: var(--surface);
+  cursor: pointer;
+}
+input[type="checkbox"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  visibility: hidden;
+}
+input[type="checkbox"]:checked { background: #e0a800; border-color: #e0a800; }
+input[type="checkbox"]:checked::after { visibility: visible; }
 
 button {
   font: inherit;
@@ -302,7 +332,6 @@ fieldset label { white-space: nowrap; cursor: pointer; }
 .plot-bg { fill: var(--surface); }
 .day-marker { stroke: var(--marker); stroke-width: 1; pointer-events: none; }
 .selrect { fill: var(--sel-fill); stroke: var(--sel-stroke); stroke-dasharray: 3 3; pointer-events: none; }
-.yscale-bg { fill: var(--panel); }
 .yscale-gutter { cursor: ns-resize; }
 .yscale-gutter:hover { fill: var(--sel-fill); }
 .yscale-cue { fill: var(--cue); pointer-events: none; }
@@ -417,7 +446,7 @@ fieldset label { white-space: nowrap; cursor: pointer; }
 #detail-table th { white-space: nowrap; }
 #detail-table th[data-sort] { cursor: pointer; }
 #detail-table th.pick, #detail-table td.pick { width: 1.5rem; text-align: center; padding: 0; }
-#detail-table td.pick input { cursor: pointer; }
+#detail-table td.pick input { margin: 0; }
 #detail-table th:hover { color: var(--fg); }
 .status-pill {
   display: inline-block;
